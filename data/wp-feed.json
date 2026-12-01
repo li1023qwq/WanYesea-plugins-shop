@@ -1,0 +1,388 @@
+{
+  "schema": "wanyesea.plugin-feed/v1",
+  "generated_at": "2026-12-01T11:39:00.640Z",
+  "site_url": "https://li1023qwq.github.io/WanYesea-plugins-shop/",
+  "plugins": [
+    {
+      "slug": "gutenberg",
+      "name": "gutenberg",
+      "version": "24.5.0",
+      "author": "WordPress",
+      "description": "The Block Editor project for WordPress and beyond. Plugin is available from the official repository.",
+      "download_url": "https://github.com/WordPress/gutenberg/releases/download/v24.5.0/gutenberg.zip",
+      "package_size": 52787151,
+      "download_count": 126,
+      "last_updated": "2026-11-25T16:30:06Z",
+      "requires": "",
+      "tested": "",
+      "license": "NOASSERTION",
+      "icon": "https://avatars.githubusercontent.com/u/276006?v=4",
+      "source": {
+        "type": "github",
+        "repo": "WordPress/gutenberg",
+        "url": "https://github.com/WordPress/gutenberg"
+      },
+      "tags": [
+        "区块编辑器",
+        "官方"
+      ]
+    },
+    {
+      "slug": "wp-graphql",
+      "name": "wp-graphql",
+      "version": "2.29.0",
+      "author": "wp-graphql",
+      "description": ":rocket: GraphQL API for WordPress",
+      "download_url": "https://github.com/wp-graphql/wp-graphql/releases/download/wp-graphql/v2.29.0/wp-graphql.zip",
+      "package_size": 1883749,
+      "download_count": 54,
+      "last_updated": "2026-11-20T20:00:37Z",
+      "requires": "",
+      "tested": "",
+      "license": "GPL-3.0",
+      "icon": "https://avatars.githubusercontent.com/u/24994409?v=4",
+      "source": {
+        "type": "github",
+        "repo": "wp-graphql/wp-graphql",
+        "url": "https://github.com/wp-graphql/wp-graphql"
+      },
+      "tags": [
+        "GraphQL",
+        "API"
+      ]
+    },
+    {
+      "slug": "git-updater",
+      "name": "git-updater",
+      "version": "15.0.1",
+      "author": "afragen",
+      "description": "This WP plugin will update GitHub, Bitbucket, GitLab, and Gitea hosted plugins and themes",
+      "download_url": "https://github.com/afragen/git-updater/releases/download/15.0.1/git-updater-15.0.1.zip",
+      "package_size": 1492844,
+      "download_count": 45,
+      "last_updated": "2026-11-26T19:01:38Z",
+      "requires": "",
+      "tested": "",
+      "license": "GPL-3.0",
+      "icon": "https://avatars.githubusercontent.com/u/1296790?v=4",
+      "source": {
+        "type": "github",
+        "repo": "afragen/git-updater",
+        "url": "https://github.com/afragen/git-updater"
+      },
+      "tags": [
+        "更新器",
+        "开发工具"
+      ]
+    },
+    {
+      "slug": "s3-uploads",
+      "name": "S3-Uploads",
+      "version": "3.0.10",
+      "author": "humanmade",
+      "description": "The WordPress Plugin to Store Uploads on Amazon S3",
+      "download_url": "https://github.com/humanmade/S3-Uploads/releases/download/3.0.10/manual-install.zip",
+      "package_size": 6014511,
+      "download_count": 5228,
+      "last_updated": "2025-08-07T19:54:31Z",
+      "requires": "",
+      "tested": "",
+      "license": "GPL-2.0",
+      "icon": "https://avatars.githubusercontent.com/u/644666?v=4",
+      "source": {
+        "type": "github",
+        "repo": "humanmade/S3-Uploads",
+        "url": "https://github.com/humanmade/S3-Uploads"
+      },
+      "tags": [
+        "存储",
+        "媒体"
+      ]
+    },
+    {
+      "slug": "amp-wp",
+      "name": "amp-wp",
+      "version": "2.5.5",
+      "author": "ampproject",
+      "description": "Enable AMP on your WordPress site, the WordPress way.",
+      "download_url": "https://github.com/ampproject/amp-wp/releases/download/2.5.5/amp.zip",
+      "package_size": 2844661,
+      "download_count": 95,
+      "last_updated": "2024-11-12T20:13:19Z",
+      "requires": "",
+      "tested": "",
+      "license": "GPL-2.0",
+      "icon": "https://avatars.githubusercontent.com/u/14114390?v=4",
+      "source": {
+        "type": "github",
+        "repo": "ampproject/amp-wp",
+        "url": "https://github.com/ampproject/amp-wp"
+      },
+      "tags": [
+        "性能"
+      ]
+    },
+    {
+      "slug": "pods",
+      "name": "pods",
+      "version": "3.3.8",
+      "author": "pods-framework",
+      "description": "The Pods Framework is a Content Development Framework for WordPress - It lets you create and extend content types that can be used for any project. Add fields of various types we've built in, or add your own with custom inputs, you have total control.",
+      "download_url": "https://github.com/pods-framework/pods/releases/download/3.3.8/pods.3.3.8.zip",
+      "package_size": 2669227,
+      "download_count": 12,
+      "last_updated": "2026-03-19T23:23:32Z",
+      "requires": "",
+      "tested": "",
+      "license": "GPL-2.0",
+      "icon": "https://avatars.githubusercontent.com/u/1049430?v=4",
+      "source": {
+        "type": "github",
+        "repo": "pods-framework/pods",
+        "url": "https://github.com/pods-framework/pods"
+      },
+      "tags": [
+        "自定义字段",
+        "内容类型"
+      ]
+    },
+    {
+      "slug": "soil",
+      "name": "soil",
+      "version": "4.1.1",
+      "author": "roots",
+      "description": "WordPress plugin which contains a collection of modules to apply theme-agnostic front-end modifications",
+      "download_url": "https://github.com/roots/soil/releases/download/4.1.1/soil-4.1.1.zip",
+      "package_size": 38195,
+      "download_count": 1127,
+      "last_updated": "2022-08-01T17:33:01Z",
+      "requires": "",
+      "tested": "",
+      "license": "MIT",
+      "icon": "https://avatars.githubusercontent.com/u/4986074?v=4",
+      "source": {
+        "type": "github",
+        "repo": "roots/soil",
+        "url": "https://github.com/roots/soil"
+      },
+      "tags": [
+        "前端开发"
+      ]
+    },
+    {
+      "slug": "easy-digital-downloads",
+      "name": "easy-digital-downloads",
+      "version": "3.7.3",
+      "author": "awesomemotive",
+      "description": "Sell digital downloads through WordPress",
+      "download_url": "https://github.com/awesomemotive/easy-digital-downloads/releases/download/3.7.3/easy-digital-downloads-3.7.3.zip",
+      "package_size": 9482297,
+      "download_count": 16,
+      "last_updated": "2026-10-29T21:10:25Z",
+      "requires": "",
+      "tested": "",
+      "license": "GPL-2.0",
+      "icon": "https://avatars.githubusercontent.com/u/8514352?v=4",
+      "source": {
+        "type": "github",
+        "repo": "awesomemotive/easy-digital-downloads",
+        "url": "https://github.com/awesomemotive/easy-digital-downloads"
+      },
+      "tags": [
+        "电商",
+        "付费下载"
+      ]
+    },
+    {
+      "slug": "two-factor",
+      "name": "two-factor",
+      "version": "0.17.0",
+      "author": "WordPress",
+      "description": "Two-Factor Authentication for WordPress.",
+      "download_url": "https://github.com/WordPress/two-factor/releases/download/0.17.0/two-factor.zip",
+      "package_size": 91837,
+      "download_count": 3743,
+      "last_updated": "2026-09-28T04:56:14Z",
+      "requires": "",
+      "tested": "",
+      "license": "GPL-2.0",
+      "icon": "https://avatars.githubusercontent.com/u/276006?v=4",
+      "source": {
+        "type": "github",
+        "repo": "WordPress/two-factor",
+        "url": "https://github.com/WordPress/two-factor"
+      },
+      "tags": [
+        "安全",
+        "官方"
+      ]
+    },
+    {
+      "slug": "coblocks",
+      "name": "coblocks",
+      "version": "3.1.17",
+      "author": "godaddy-wordpress",
+      "description": "A suite of professional page building content blocks for the WordPress Gutenberg block editor. ",
+      "download_url": "https://github.com/godaddy-wordpress/coblocks/releases/download/3.1.17/coblocks.zip",
+      "package_size": 1947894,
+      "download_count": 30,
+      "last_updated": "2026-03-05T15:24:00Z",
+      "requires": "",
+      "tested": "",
+      "license": "GPL-2.0",
+      "icon": "https://avatars.githubusercontent.com/u/53908529?v=4",
+      "source": {
+        "type": "github",
+        "repo": "godaddy-wordpress/coblocks",
+        "url": "https://github.com/godaddy-wordpress/coblocks"
+      },
+      "tags": [
+        "区块",
+        "页面构建"
+      ]
+    },
+    {
+      "slug": "wp-graphql-woocommerce",
+      "name": "wp-graphql-woocommerce",
+      "version": "1.0.3",
+      "author": "wp-graphql",
+      "description": "Add WooCommerce support and functionality to your WPGraphQL server",
+      "download_url": "https://github.com/wp-graphql/wp-graphql-woocommerce/releases/download/v1.0.3/wp-graphql-woocommerce.zip",
+      "package_size": 403752,
+      "download_count": 9524,
+      "last_updated": "2026-06-30T14:51:13Z",
+      "requires": "",
+      "tested": "",
+      "license": "GPL-3.0",
+      "icon": "https://avatars.githubusercontent.com/u/24994409?v=4",
+      "source": {
+        "type": "github",
+        "repo": "wp-graphql/wp-graphql-woocommerce",
+        "url": "https://github.com/wp-graphql/wp-graphql-woocommerce"
+      },
+      "tags": [
+        "GraphQL",
+        "WooCommerce"
+      ]
+    },
+    {
+      "slug": "wp-china-yes",
+      "name": "wp-china-yes",
+      "version": "3.5.5",
+      "author": "WenPai-org",
+      "description": "文派叶子 🍃（WPCY.COM）是中国 WordPress 生态基础设施软件，犹如落叶新芽，生生不息。",
+      "download_url": "https://github.com/WenPai-org/wp-china-yes/releases/download/V3.5.5/wp-china-yes.zip",
+      "package_size": 4823,
+      "download_count": 1437,
+      "last_updated": "2022-11-14T16:13:52Z",
+      "requires": "",
+      "tested": "",
+      "license": "GPL-3.0",
+      "icon": "https://avatars.githubusercontent.com/u/79505927?v=4",
+      "source": {
+        "type": "github",
+        "repo": "WenPai-org/wp-china-yes",
+        "url": "https://github.com/WenPai-org/wp-china-yes"
+      },
+      "tags": [
+        "中文",
+        "生态"
+      ]
+    },
+    {
+      "slug": "wordpress-github-sync",
+      "name": "wordpress-github-sync",
+      "version": "2.0.0",
+      "author": "mAAdhaTTah",
+      "description": "A WordPress plugin to sync content with a GitHub repository (or Jekyll site)",
+      "download_url": "https://github.com/mAAdhaTTah/wordpress-github-sync/releases/download/2.0.0/wp-github-sync.zip",
+      "package_size": 120691,
+      "download_count": 99,
+      "last_updated": "2017-07-02T22:21:47Z",
+      "requires": "",
+      "tested": "",
+      "license": "GPL-3.0",
+      "icon": "https://avatars.githubusercontent.com/u/4371429?v=4",
+      "source": {
+        "type": "github",
+        "repo": "mAAdhaTTah/wordpress-github-sync",
+        "url": "https://github.com/mAAdhaTTah/wordpress-github-sync"
+      },
+      "tags": [
+        "开发工具",
+        "同步"
+      ]
+    },
+    {
+      "slug": "classifai",
+      "name": "classifai",
+      "version": "3.9.0",
+      "author": "10up",
+      "description": "Supercharge WordPress Content Workflows and Engagement with Artificial Intelligence.",
+      "download_url": "https://github.com/10up/classifai/releases/download/3.9.0/classifai.zip",
+      "package_size": 5059877,
+      "download_count": 665,
+      "last_updated": "2026-07-15T15:50:58Z",
+      "requires": "",
+      "tested": "",
+      "license": "GPL-2.0",
+      "icon": "https://avatars.githubusercontent.com/u/3358927?v=4",
+      "source": {
+        "type": "github",
+        "repo": "10up/classifai",
+        "url": "https://github.com/10up/classifai"
+      },
+      "tags": [
+        "AI",
+        "内容"
+      ]
+    },
+    {
+      "slug": "kirki",
+      "name": "kirki",
+      "version": "4.2.0",
+      "author": "themeum",
+      "description": "Extending the customizer",
+      "download_url": "https://github.com/themeum/kirki/releases/download/v4.2.0/kirki.4.2.0.zip",
+      "package_size": 1313686,
+      "download_count": 334,
+      "last_updated": "2023-06-23T12:11:45Z",
+      "requires": "",
+      "tested": "",
+      "license": "MIT",
+      "icon": "https://avatars.githubusercontent.com/u/7030880?v=4",
+      "source": {
+        "type": "github",
+        "repo": "themeum/kirki",
+        "url": "https://github.com/themeum/kirki"
+      },
+      "tags": [
+        "主题开发"
+      ]
+    },
+    {
+      "slug": "intervention",
+      "name": "intervention",
+      "version": "2.0.0",
+      "author": "darrenjacoby",
+      "description": "WordPress plugin to configure wp-admin and application state using a single config file.",
+      "download_url": "https://github.com/darrenjacoby/intervention/releases/download/2.0.0/intervention.zip",
+      "package_size": 893700,
+      "download_count": 30,
+      "last_updated": "2023-07-12T06:38:04Z",
+      "requires": "",
+      "tested": "",
+      "license": "MIT",
+      "icon": "https://avatars.githubusercontent.com/u/15921694?v=4",
+      "source": {
+        "type": "github",
+        "repo": "darrenjacoby/intervention",
+        "url": "https://github.com/darrenjacoby/intervention"
+      },
+      "tags": [
+        "后台",
+        "WooCommerce"
+      ]
+    }
+  ]
+}

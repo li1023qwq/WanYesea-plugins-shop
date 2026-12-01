@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WanYesea 插件商店 · 自用 WordPress 插件目录</title>
+<meta name="description" content="WanYesea 自用的 WordPress 插件目录，插件来自 GitHub Releases，可在 WordPress 后台一键安装与更新。">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="WanYesea 插件商店">
+<meta property="og:description" content="WanYesea 自用的 WordPress 插件目录，插件来自 GitHub Releases。">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<script>
+  // 提前套用主题，避免首屏闪白
+  (function () {
+    try {
+      var t = localStorage.getItem('wy:theme');
+      if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  })();
+</script>
+<script>
+  // 挂入场标记，让 CSS 的 hero 入场动效接管首屏；无脚本时 hero 直接站立
+  document.documentElement.classList.add('m-enter');
+  setTimeout(function () { document.documentElement.classList.add('m-enter-done'); }, 700);
+</script>
+</head>
+<body>
+
+<a class="skip-link" href="#catalog">跳到插件列表</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="./">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2.8 4 6.4v5.3c0 4.7 3.4 8.6 8 9.5 4.6-.9 8-4.8 8-9.5V6.4Z"/>
+          <path d="M8.6 11.6h6.8M8.6 15.2h4.2"/>
+        </svg>
+      </span>
+      <span class="brand-text">WanYesea<em>插件商店</em></span>
+    </a>
+
+    <div class="header-actions">
+      <button type="button" class="icon-btn" id="token-btn" title="GitHub Token 设置" aria-label="GitHub Token 设置">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15 7a3 3 0 1 1-2-2.8"/><path d="M10.5 12.5 8 15l2.5 2.5"/><path d="M13.5 12.5 16 15l-2.5 2.5"/><path d="M9.5 12.5h5"/>
+        </svg>
+        <span class="dot" id="token-dot" hidden></span>
+      </button>
+      <button type="button" class="icon-btn" id="theme-btn" title="切换主题" aria-label="切换主题">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2Z"/>
+        </svg>
+      </button>
+      <button type="button" class="btn btn-primary btn-sm" id="add-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        添加插件
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero" data-enter>
+    <div class="container hero-inner">
+      <p class="eyebrow"><span class="pulse"></span>插件来自 GitHub Releases</p>
+      <h1><span class="hero-line"><span>WanYesea的 WordPress</span></span><span class="hero-line"><span>插件目录</span></span></h1>
+      <p class="hero-lead">收录WanYesea的 WordPress 插件，每条都指向 GitHub 上的最新安装包，方便在后台一键安装与更新。</p>
+
+      <div class="pipeline" role="list" aria-label="从仓库到安装包">
+        <div class="pipeline-step" role="listitem">
+          <span class="pipeline-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14.5 4.5h-9A1.5 1.5 0 0 0 4 6v12a1.5 1.5 0 0 0 1.5 1.5h9A1.5 1.5 0 0 0 16 18V7.5"/>
+              <path d="M20.5 4.5v5h-5"/><path d="m20 5-7.5 7.5"/>
+            </svg>
+          </span>
+          <span class="pipeline-text">
+            <span class="pipeline-label">仓库链接</span>
+            <span class="pipeline-chip">owner/repo</span>
+          </span>
+        </div>
+        <span class="pipeline-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 6.5 5 5.5-5 5.5"/></svg>
+        </span>
+        <div class="pipeline-step" role="listitem">
+          <span class="pipeline-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11.4 3.5H5.8A2.3 2.3 0 0 0 3.5 5.8v5.6a2 2 0 0 0 .6 1.4l7.2 7.2a2 2 0 0 0 2.8 0l5.8-5.8a2 2 0 0 0 0-2.8l-7.2-7.2a2 2 0 0 0-1.3-.7Z"/>
+              <circle cx="8.2" cy="8.2" r="1.3"/>
+            </svg>
+          </span>
+          <span class="pipeline-text">
+            <span class="pipeline-label">Releases</span>
+            <span class="pipeline-chip">v1.2.3</span>
+          </span>
+        </div>
+        <span class="pipeline-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 6.5 5 5.5-5 5.5"/></svg>
+        </span>
+        <div class="pipeline-step" role="listitem">
+          <span class="pipeline-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.5 7.8 12 3.5 3.5 7.8v8.4L12 20.5l8.5-4.3Z"/>
+              <path d="m3.7 7.9 8.3 4.1 8.3-4.1"/><path d="M12 12v8.4"/>
+            </svg>
+          </span>
+          <span class="pipeline-text">
+            <span class="pipeline-label">安装包</span>
+            <span class="pipeline-chip">plugin.zip</span>
+          </span>
+        </div>
+        <span class="pipeline-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 6.5 5 5.5-5 5.5"/></svg>
+        </span>
+        <div class="pipeline-step" role="listitem">
+          <span class="pipeline-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 4H7.5A2.5 2.5 0 0 0 5 6.5v3A2.5 2.5 0 0 1 2.5 12 2.5 2.5 0 0 1 5 14.5v3A2.5 2.5 0 0 0 7.5 20H9"/>
+              <path d="M15 4h1.5A2.5 2.5 0 0 1 19 6.5v3a2.5 2.5 0 0 0 2.5 2.5 2.5 2.5 0 0 0-2.5 2.5v3a2.5 2.5 0 0 1-2.5 2.5H15"/>
+            </svg>
+          </span>
+          <span class="pipeline-text">
+            <span class="pipeline-label">目录条目</span>
+            <span class="pipeline-chip">plugins.json</span>
+          </span>
+        </div>
+      </div>
+
+      <form class="search" id="search-form" role="search">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/>
+        </svg>
+        <input type="search" id="search" placeholder="搜索插件名、作者、标签…" autocomplete="off" aria-label="搜索插件">
+        <kbd>/</kbd>
+      </form>
+
+      <dl class="stats" id="stats">
+        <div><dt>插件</dt><dd id="stat-plugins">—</dd></div>
+        <div><dt>累计下载</dt><dd id="stat-downloads">—</dd></div>
+        <div><dt>最近更新</dt><dd id="stat-updated">—</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="catalog" id="catalog">
+    <div class="container">
+      <div class="toolbar">
+        <div class="chips" id="tag-chips" role="group" aria-label="标签筛选"></div>
+        <div class="toolbar-right">
+          <label class="field-inline">
+            <span>排序</span>
+            <select id="sort">
+              <option value="updated">最近更新</option>
+              <option value="downloads">下载最多</option>
+              <option value="name">名称</option>
+              <option value="stars">Star 数</option>
+            </select>
+          </label>
+          <label class="switch">
+            <input type="checkbox" id="featured-only">
+            <span class="switch-track"><span class="switch-thumb"></span></span>
+            <span>只看精选</span>
+          </label>
+        </div>
+      </div>
+
+      <div id="grid" class="grid" aria-live="polite"></div>
+
+      <div class="empty" id="empty" hidden>
+        <span class="empty-icon" id="empty-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/><path d="M8.5 11h5"/>
+          </svg>
+        </span>
+        <p class="empty-title">没有匹配的插件</p>
+        <p class="empty-text" id="empty-text" hidden></p>
+        <button type="button" class="btn btn-primary" data-open-add>添加一个插件</button>
+      </div>
+
+      <div class="skeleton-grid" id="skeleton" hidden>
+        <div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>WanYesea 插件商店</p>
+    <p class="footer-meta"><a id="repo-link" href="https://github.com/li1023qwq/WanYesea-plugins-shop" target="_blank" rel="noopener">仓库</a> · <a href="data/wp-feed.json" target="_blank" rel="noopener">WP 接口 JSON</a></p>
+  </div>
+</footer>
+
+<!-- 插件详情 -->
+<dialog class="dialog" id="detail-dialog" aria-labelledby="detail-title">
+  <div class="dialog-head">
+    <h2 id="detail-title">插件详情</h2>
+    <button type="button" class="icon-btn" data-close-dialog aria-label="关闭">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div class="dialog-body" id="detail-body"></div>
+</dialog>
+
+<!-- 添加插件 -->
+<dialog class="dialog dialog-wide" id="add-dialog" aria-labelledby="add-title">
+  <div class="dialog-head">
+    <h2 id="add-title">从 GitHub 添加插件</h2>
+    <button type="button" class="icon-btn" data-close-dialog aria-label="关闭">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div class="dialog-body">
+    <ol class="steps" id="steps">
+      <li data-step="1" class="is-active">输入链接</li>
+      <li data-step="2">抓取 Releases</li>
+      <li data-step="3">生成条目</li>
+    </ol>
+
+    <form class="stack" id="add-form">
+      <label class="field">
+        <span class="field-label">GitHub 仓库链接</span>
+        <input type="text" id="repo-input" placeholder="owner/repo" autocomplete="off" spellcheck="false">
+        <div class="format-chips">
+          <button type="button" class="chip-example" data-fill="https://github.com/owner/repo">github.com/owner/repo</button>
+          <button type="button" class="chip-example" data-fill="git@github.com:owner/repo.git">git@github.com:owner/repo.git</button>
+          <button type="button" class="chip-example" data-fill="owner/repo">owner/repo</button>
+        </div>
+      </label>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary" id="fetch-btn">抓取 Releases</button>
+        <button type="button" class="btn btn-ghost" id="reset-btn">重置</button>
+      </div>
+    </form>
+
+    <div class="notice" id="add-notice" hidden></div>
+
+    <div class="entry-preview" id="entry-preview" hidden></div>
+
+    <div class="form-actions form-actions-end" id="entry-actions" hidden>
+      <button type="button" class="btn btn-ghost" id="copy-entry">复制条目 JSON</button>
+      <button type="button" class="btn btn-ghost" id="download-entry">下载条目</button>
+      <button type="button" class="btn btn-primary" id="create-pr">创建 Pull Request</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- Token 设置 -->
+<dialog class="dialog" id="token-dialog" aria-labelledby="token-title">
+  <div class="dialog-head">
+    <h2 id="token-title">GitHub Token</h2>
+    <button type="button" class="icon-btn" data-close-dialog aria-label="关闭">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div class="dialog-body stack">
+    <div class="tiers">
+      <div class="tier">
+        <span class="tier-label">匿名</span>
+        <span class="tier-value">60</span>
+        <span class="tier-unit">次/小时</span>
+      </div>
+      <div class="tier is-accent">
+        <span class="tier-label">Token</span>
+        <span class="tier-value">5000</span>
+        <span class="tier-unit">次/小时</span>
+      </div>
+    </div>
+    <label class="field">
+      <span class="field-label">Personal Access Token</span>
+      <input type="password" id="token-input" placeholder="ghp_…" autocomplete="off" spellcheck="false">
+    </label>
+    <div class="meter" id="rate-notice"></div>
+    <div class="form-actions">
+      <button type="button" class="btn btn-ghost" id="clear-token">清除</button>
+      <button type="button" class="btn btn-primary" id="save-token">保存</button>
+    </div>
+  </div>
+</dialog>
+
+<div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+
+<script type="module" src="assets/app.js"></script>
+</body>
+</html>

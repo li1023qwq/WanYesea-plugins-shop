@@ -1,0 +1,57 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      # 由插件目录生成 WordPress 后台消费的 feed
+      - name: 生成 wp-feed.json
+        run: node scripts/build-wp-feed.mjs
+
+      - name: 准备站点目录
+        env:
+          REPO_NAME: ${{ github.event.repository.name }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          mkdir -p _site
+          cp -r index.html 404.html assets data _site/
+          # 404 页面可能被请求到任意深度，写死站点根路径，避免相对路径失效
+          if [ "$REPO_NAME" = "$OWNER.github.io" ]; then BASE="/"; else BASE="/$REPO_NAME/"; fi
+          sed -i "s|__BASE__|$BASE|g" _site/404.html
+          echo "站点根路径：$BASE"
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
