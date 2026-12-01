@@ -1,7 +1,272 @@
 {
   "schema": "wanyesea.catalog/v1",
-  "updatedAt": "2026-12-01T11:39:00.640Z",
+  "updatedAt": "2026-12-01T12:39:35.310Z",
   "plugins": [
-
+    {
+      "id": "li1023qwq/wanyesea-ai",
+      "slug": "wanyesea-ai",
+      "name": "WanYesea-AI",
+      "source": {
+        "type": "github",
+        "repo": "li1023qwq/WanYesea-AI",
+        "url": "https://github.com/li1023qwq/WanYesea-AI"
+      },
+      "description": "WordPress 7.0 AI适配插件",
+      "author": "li1023qwq",
+      "homepage": "",
+      "license": "",
+      "icon": "https://avatars.githubusercontent.com/u/130041731?v=4",
+      "stars": 2,
+      "topics": [],
+      "tags": [],
+      "featured": false,
+      "requires": "",
+      "tested": "",
+      "downloadCount": 2,
+      "latest": {
+        "version": "1.6",
+        "tag": "v1.6",
+        "publishedAt": "2026-11-30T16:59:59Z",
+        "url": "https://github.com/li1023qwq/WanYesea-AI/releases/tag/v1.6",
+        "prerelease": false,
+        "notes": "## 子比主题 9.2 适配\r\n\r\n- 分别读取普通评论与论坛评论快捷回复配置，避免过滤遗漏。\r\n- AI 草稿副标题通过主题元数据接口写入，保持主题缓存同步。\r\n- AI SEO AJAX 备用响应保持子比前端要求的扁平 JSON 格式。\r\n- 统一插件版本为 1.6，并更新中英文 README 与历史版本记录。\r\n\r\n## 验证\r\n\r\n- PHP 8.2：51 个 PHP 文件语法检查通过。\r\n- PHP 8.2 / 8.0：冒烟测试通过。",
+        "assets": [
+          {
+            "name": "WanYesea-AI.zip",
+            "size": 407835,
+            "downloadUrl": "https://github.com/li1023qwq/WanYesea-AI/releases/download/v1.6/WanYesea-AI.zip",
+            "downloadCount": 2,
+            "contentType": "application/zip"
+          }
+        ],
+        "package": {
+          "name": "WanYesea-AI.zip",
+          "size": 407835,
+          "downloadUrl": "https://github.com/li1023qwq/WanYesea-AI/releases/download/v1.6/WanYesea-AI.zip",
+          "downloadCount": 2,
+          "contentType": "application/zip"
+        }
+      },
+      "versions": [
+        {
+          "version": "1.6",
+          "tag": "v1.6",
+          "publishedAt": "2026-11-30T16:59:59Z",
+          "url": "https://github.com/li1023qwq/WanYesea-AI/releases/tag/v1.6",
+          "prerelease": false,
+          "notes": "## 子比主题 9.2 适配\r\n\r\n- 分别读取普通评论与论坛评论快捷回复配置，避免过滤遗漏。\r\n- AI 草稿副标题通过主题元数据接口写入，保持主题缓存同步。\r\n- AI SEO AJAX 备用响应保持子比前端要求的扁平 JSON 格式。\r\n- 统一插件版本为 1.6，并更新中英文 README 与历史版本记录。\r\n\r\n## 验证\r\n\r\n- PHP 8.2：51 个 PHP 文件语法检查通过。\r\n- PHP 8.2 / 8.0：冒烟测试通过。",
+          "assets": [
+            {
+              "name": "WanYesea-AI.zip",
+              "size": 407835,
+              "downloadUrl": "https://github.com/li1023qwq/WanYesea-AI/releases/download/v1.6/WanYesea-AI.zip",
+              "downloadCount": 2,
+              "contentType": "application/zip"
+            }
+          ],
+          "package": {
+            "name": "WanYesea-AI.zip",
+            "size": 407835,
+            "downloadUrl": "https://github.com/li1023qwq/WanYesea-AI/releases/download/v1.6/WanYesea-AI.zip",
+            "downloadCount": 2,
+            "contentType": "application/zip"
+          }
+        },
+        {
+          "version": "1.5.0",
+          "tag": "v1.5.0",
+          "publishedAt": "2026-09-15T11:40:05Z",
+          "url": "https://github.com/li1023qwq/WanYesea-AI/releases/tag/v1.5.0",
+          "prerelease": false,
+          "notes": "\n### 新增\n\n- **定时自动备份**：基于 WP-Cron 的周期任务（`wanyesea_ai_backup_cron`），周期可选关闭 / 每 12 小时 / 每日 / 每周。\n  设置保存后立即重建任务；开关开启但任务缺失时（`init` 20）自动补建；**停用插件时清除定时任务**，不留无主 cron 事件。\n- **保存设置时自动备份**：每次点「保存设置」前留档。带内容指纹去重 —— 配置与最近一份完全相同时自动跳过，不会刷出一堆无差异备份。\n- **分类保留策略**：手动备份与自动备份**分开计数**（默认 10 / 5，各可调 1–50），自动备份不会挤掉手动备份。\n  原「统一保留 20 份」改为按分类裁剪。\n- **立即执行一次**：备份 Tab 新增按钮，手动触发一次定时自动备份。\n- 备份列表增加「手动 / 自动」徽标；卡片显示**下次执行时间**。\n- 新增 AJAX：`wanyesea_ai_backup_run_now`。\n\n### 修复\n\n- **恢复备份可能清空配置**：原逻辑先写入「恢复前自动备份」再 `array_slice(-20)` 裁剪，若被恢复的正好是最旧那条，\n  会在读取 `$backups[$key]['options']` **之前**就被裁掉，导致取到 `null` 并写空整个配置。\n  现已改为**先取出待恢复内容，再备份与裁剪**。\n- 备份 option 改为 **不参与 autoload**（`update_option(..., false)`）。备份含 API Key 且体积随历史增长，\n  此前每次请求都会被载入内存。\n- 同一秒内连续备份会互相覆盖，现为冲突时追加随机后缀，保证 key 唯一。\n\n### 默认值说明\n\n定时自动备份默认**关闭**（避免在未确认的情况下静默产生计划任务）；「保存设置时自动备份」默认**开启**（有去重保护）。",
+          "assets": [
+            {
+              "name": "WanYesea-AI.zip",
+              "size": 250565,
+              "downloadUrl": "https://github.com/li1023qwq/WanYesea-AI/releases/download/v1.5.0/WanYesea-AI.zip",
+              "downloadCount": 25,
+              "contentType": "application/zip"
+            }
+          ],
+          "package": {
+            "name": "WanYesea-AI.zip",
+            "size": 250565,
+            "downloadUrl": "https://github.com/li1023qwq/WanYesea-AI/releases/download/v1.5.0/WanYesea-AI.zip",
+            "downloadCount": 25,
+            "contentType": "application/zip"
+          }
+        },
+        {
+          "version": "1.2.5",
+          "tag": "v1.2.5",
+          "publishedAt": "2026-06-03T14:11:21Z",
+          "url": "https://github.com/li1023qwq/WanYesea-AI/releases/tag/v1.2.5",
+          "prerelease": false,
+          "notes": "\n### 新增\n\n- **子比主题 AI SEO 适配**（`23-zib-ai-seo-compat.php`）：一次 AI 请求批量生成自定义 SEO 标题、关键词、描述（JSON），避免原主题连续三次请求导致仅标题成功\n- 遍历已配置文本模型：OpenAI 中转、自定义 Connector、统一网关、`wpai_preferred_text_models` 及 WordPress「设置 → 连接」已连接厂商；直连 `chat/completions` 与 `wp_ai_client_prompt`（含 JSON Schema）双路径回退\n- 批量失败时按字段回退子比原生 `zib_ai_seo_run_field`；与 **WanYesea-API** REST `ai-seo/generate` 共用 `wanyesea_ai_generate_zib_seo_all()`\n\n### 修复\n\n- **RequestAuthenticationInterface instance not set**：中转元数据目录与 OpenAI 兼容文本模型支持 Registry 鉴权回退；`wanyesea_ai_ensure_ai_client_auth` 每请求仅注册一次中转 Provider，后续仅重新注入鉴权（不再反复清空静态缓存）\n- **`wp_ai_client_before_generate_result`**：发请求前对当前模型执行 `bindModelDependencies` 并绑定 HTTP 传输器\n- 子比 `ai_seo_generate` AJAX 由本插件接管（移除 `nopriv` 未登录入口）；补充权限校验\n\n### 改进\n\n- SEO 批量生成期间复用文本 Ability 出站 HTTP 超时延长（`wanyesea_ai_text_ability_running`）\n- 过滤器：`wanyesea_ai_zib_seo_model_pairs`、`wanyesea_ai_zib_seo_max_tokens`、`wanyesea_ai_zib_seo_request_timeout`、`wanyesea_ai_zib_seo_max_execution_time`\n\n### 依赖说明\n\n- 需 **WordPress 7.0+** 与官方 **AI** 插件（`wp-content/plugins/ai`）\n- 子比 **8.9+** 且开启「独立 SEO 字段」与「AI SEO」（`ai_seo_s`）",
+          "assets": [
+            {
+              "name": "WanYesea-AI.zip",
+              "size": 226223,
+              "downloadUrl": "https://github.com/li1023qwq/WanYesea-AI/releases/download/v1.2.5/WanYesea-AI.zip",
+              "downloadCount": 27,
+              "contentType": "application/zip"
+            }
+          ],
+          "package": {
+            "name": "WanYesea-AI.zip",
+            "size": 226223,
+            "downloadUrl": "https://github.com/li1023qwq/WanYesea-AI/releases/download/v1.2.5/WanYesea-AI.zip",
+            "downloadCount": 27,
+            "contentType": "application/zip"
+          }
+        },
+        {
+          "version": "1.2.4",
+          "tag": "v1.2.4",
+          "publishedAt": "2026-05-23T13:48:08Z",
+          "url": "https://github.com/li1023qwq/WanYesea-AI/releases/tag/v1.2.4",
+          "prerelease": false,
+          "notes": "\n### 新增\n\n- **AI 文章草稿**：后台「文章 → 所有文章」一键批量生成符合子比主题格式的草稿；支持选择模型、关键词与篇数，后台异步生成；AI 生成文章可显示底部声明（样式对齐子比版权声明）\n- **AI 评论回复**：评论过审后自动根据文章内容与上下文生成个性化回复；默认以文章作者身份回复，前台可显示 AI 标识\n- **评论回复屏蔽**：自动跳过子比「系统快捷回复」与评论者「我的快捷回复」；支持在设置中自定义屏蔽语句（每行一条）\n\n### 改进\n\n- 评论自动回复采用 WP-Cron + `shutdown` 双保险调度，改善本地/Windows 环境 Cron 不触发导致无回复的问题\n- 自动回复失败时在后台评论列表显示「AI 回复失败」及悬停错误详情",
+          "assets": [
+            {
+              "name": "WanYesea-AI.zip",
+              "size": 2442987,
+              "downloadUrl": "https://github.com/li1023qwq/WanYesea-AI/releases/download/v1.2.4/WanYesea-AI.zip",
+              "downloadCount": 17,
+              "contentType": "application/zip"
+            }
+          ],
+          "package": {
+            "name": "WanYesea-AI.zip",
+            "size": 2442987,
+            "downloadUrl": "https://github.com/li1023qwq/WanYesea-AI/releases/download/v1.2.4/WanYesea-AI.zip",
+            "downloadCount": 17,
+            "contentType": "application/zip"
+          }
+        },
+        {
+          "version": "1.2.3",
+          "tag": "v1.2.3",
+          "publishedAt": "2026-05-23T09:46:03Z",
+          "url": "https://github.com/li1023qwq/WanYesea-AI/releases/tag/v1.2.3",
+          "prerelease": false,
+          "notes": "### 改进\r\n\r\n- **界面汉化重做**：方案（gettext / gettext_with_context + wp.i18n.setLocaleData + DOM MutationObserver），词条表扩至 707 条\r\n- **GitHub 更新**：移除后台自定义仓库字段，固定 `li1023qwq/WanYesea-AI`；推送 `v*` 标签由 Actions 自动打包 Release\r\n- **修复**：内容分类（分类项建议）与编辑建议等文本 Ability 执行前预热 AI Registry，避免误报「请确认已连接支持文本生成的提供商」\r\n- **修复**：内容分类「约 150 词」门槛对中文正文误判（`wp.wordcount` 按空格分词）；中文站点按约 300 字等效启用建议按钮，并更新提示文案\r\n- **修复**：分类项/编辑建议等仍报「请确认已连接支持文本生成的提供商」——强化文本 Registry 预热（中转模型 bind、探测模型 ID、开发者指定模型；REST 双钩子）\r\n- **修复**：内容分类 REST `504 Gateway Time-out`——编辑页改为轻量预热（取消每次强制 /models 刷新、每请求只预热一次），并延长文本 Ability 的 PHP/HTTP 超时\r\n- **修复**：仅配置 NVIDIA / SenseNova 等自定义 Connector 时内容分类报 `unsupported_model`——编辑页轻量预热绑定 hint 静态文本模型（不依赖 GET /models）\r\n- **修复**：SenseNova 等内容分类/JSON 结构化输出报 `unsupported_model`——OpenAI 兼容模型元数据补充 `outputMimeType` / `outputSchema` 声明；优先列表过滤未连接官方厂商\r\n- **修复**：内容分类 REST `504` / `rest_ability_invalid_method`——文本 Ability 执行期间跳过 GET `/models` 与 Registry 元数据全量探测；编辑页 `apiFetch` 中间件对 `ai/*/run` 强制 POST\r\n- **修复**：内容分类 `prompt_client_error` / `model is not found`（HTTP 404）——校验「设置 → AI」文本实验开发者选项，自动剔除出图模型（如 `sensenova-u1-fast`）与未配置厂商，并回退到 `sensenova-6.7-flash-lite` 等 hint 文本模型\r\n- **修复**：内容分类 `json_schema.name is required`（HTTP 400）——OpenAI 兼容文本模型发送结构化输出时补全 `response_format.json_schema.name` / `schema` 信封（SenseNova 要求）\r\n- **修复**：内容分类 `guided_grammar` / `Unsupported tokenizer`（HTTP 400）——SenseNova（Qwen 系）不再发送 `response_format`（避免 grammar 编译）；在 `parseResponseToGenerativeAiResult` 中规范化松散 JSON（`[{term,confidence}]` → `{\"suggestions\":[...]}`、剥离 markdown 代码块）\r\n- **改进**：编辑建议界面与内容中文化——补全「已添加 N 条建议」等词条；中文站点为 `ai/editorial-notes` 等追加「与正文同语言」系统指令；Notes 保存/REST 返回时将 `[READABILITY]` 等标签汉化为 `[可读性]`（含历史数据与去重兼容）；DOM 脚本作兜底",
+          "assets": [
+            {
+              "name": "WanYesea-AI.zip",
+              "size": 205175,
+              "downloadUrl": "https://github.com/li1023qwq/WanYesea-AI/releases/download/v1.2.3/WanYesea-AI.zip",
+              "downloadCount": 1,
+              "contentType": "application/zip"
+            }
+          ],
+          "package": {
+            "name": "WanYesea-AI.zip",
+            "size": 205175,
+            "downloadUrl": "https://github.com/li1023qwq/WanYesea-AI/releases/download/v1.2.3/WanYesea-AI.zip",
+            "downloadCount": 1,
+            "contentType": "application/zip"
+          }
+        }
+      ],
+      "addedAt": "2026-12-01T12:39:34.013Z"
+    },
+    {
+      "id": "li1023qwq/wanyesea-ui",
+      "slug": "wanyesea-ui",
+      "name": "WanYesea-UI",
+      "source": {
+        "type": "github",
+        "repo": "li1023qwq/WanYesea-UI",
+        "url": "https://github.com/li1023qwq/WanYesea-UI"
+      },
+      "description": "Card-style WordPress admin UI and optional shared components for WanYesea plugins",
+      "author": "li1023qwq",
+      "homepage": "",
+      "license": "GPL-2.0",
+      "icon": "https://avatars.githubusercontent.com/u/130041731?v=4",
+      "stars": 0,
+      "topics": [],
+      "tags": [],
+      "featured": false,
+      "requires": "",
+      "tested": "",
+      "downloadCount": 4,
+      "latest": {
+        "version": "1.8.1",
+        "tag": "v1.8.1",
+        "publishedAt": "2026-11-30T17:43:08Z",
+        "url": "https://github.com/li1023qwq/WanYesea-UI/releases/tag/v1.8.1",
+        "prerelease": false,
+        "notes": "\n- 修复「检查 GitHub 更新」跳转至 `admin-post.php` 后可能因后台页面过渡被中断而白屏的问题；更新检查改为同页异步请求，完成后刷新当前设置页。\n\n",
+        "assets": [
+          {
+            "name": "WanYesea-UI.zip",
+            "size": 215345,
+            "downloadUrl": "https://github.com/li1023qwq/WanYesea-UI/releases/download/v1.8.1/WanYesea-UI.zip",
+            "downloadCount": 4,
+            "contentType": "application/zip"
+          }
+        ],
+        "package": {
+          "name": "WanYesea-UI.zip",
+          "size": 215345,
+          "downloadUrl": "https://github.com/li1023qwq/WanYesea-UI/releases/download/v1.8.1/WanYesea-UI.zip",
+          "downloadCount": 4,
+          "contentType": "application/zip"
+        }
+      },
+      "versions": [
+        {
+          "version": "1.8.1",
+          "tag": "v1.8.1",
+          "publishedAt": "2026-11-30T17:43:08Z",
+          "url": "https://github.com/li1023qwq/WanYesea-UI/releases/tag/v1.8.1",
+          "prerelease": false,
+          "notes": "\n- 修复「检查 GitHub 更新」跳转至 `admin-post.php` 后可能因后台页面过渡被中断而白屏的问题；更新检查改为同页异步请求，完成后刷新当前设置页。\n\n",
+          "assets": [
+            {
+              "name": "WanYesea-UI.zip",
+              "size": 215345,
+              "downloadUrl": "https://github.com/li1023qwq/WanYesea-UI/releases/download/v1.8.1/WanYesea-UI.zip",
+              "downloadCount": 4,
+              "contentType": "application/zip"
+            }
+          ],
+          "package": {
+            "name": "WanYesea-UI.zip",
+            "size": 215345,
+            "downloadUrl": "https://github.com/li1023qwq/WanYesea-UI/releases/download/v1.8.1/WanYesea-UI.zip",
+            "downloadCount": 4,
+            "contentType": "application/zip"
+          }
+        },
+        {
+          "version": "1.8.0",
+          "tag": "v1.8.0",
+          "publishedAt": "2026-11-30T17:20:33Z",
+          "url": "https://github.com/li1023qwq/WanYesea-UI/releases/tag/v1.8.0",
+          "prerelease": false,
+          "notes": "\n- 设置页拆分为「基础设置、分组管理、菜单归类、检查更新、备份与导入」五个 WordPress 原生子菜单；各页面独立保存，不会清空其它页面的设置。\n- 「检查更新」集中展示 GitHub 更新检查、Release 说明与随插件发布的本地更新日志；「备份与导入」单独管理配置备份、导入与导出。\n- 新增固定 GitHub Releases 更新检查，并接入 WordPress 原生插件升级器；只接受正式 Release 中工作流生成的 `WanYesea-UI.zip`，拒绝草稿、预发布版本、源码压缩包和任意其它资产。\n- 设置页新增本地更新日志展示，以及 UI 设置的手动备份、恢复、删除、JSON 导入与导出。\n- 导入和恢复前自动备份当前配置；备份独立存储、不参与 WordPress 自动加载，最多保留最近 20 份。\n- 导入仅接受 WanYesea-UI 导出的带格式标识 JSON，并按当前设置规则重新清洗。\n- 为 WordPress 后台提供卡片式侧边栏、分组菜单、仪表盘卡片、顶部二级导航及集中通知面板。\n- 提供可选的深色后台样式、公共设计令牌和前台组件层，子插件可按需接入。\n- 发布独立的 WanYesea-UI 源码、双语说明、GPLv2 或更高版本许可，以及 GitHub Release 打包流程。\n\n此版本记录整理了首次独立公开发布时的功能状态；之前的内部迭代不在此补写未经核实的历史版本。\n",
+          "assets": [
+            {
+              "name": "WanYesea-UI.zip",
+              "size": 214523,
+              "downloadUrl": "https://github.com/li1023qwq/WanYesea-UI/releases/download/v1.8.0/WanYesea-UI.zip",
+              "downloadCount": 2,
+              "contentType": "application/zip"
+            }
+          ],
+          "package": {
+            "name": "WanYesea-UI.zip",
+            "size": 214523,
+            "downloadUrl": "https://github.com/li1023qwq/WanYesea-UI/releases/download/v1.8.0/WanYesea-UI.zip",
+            "downloadCount": 2,
+            "contentType": "application/zip"
+          }
+        }
+      ],
+      "addedAt": "2026-12-01T12:39:35.310Z"
+    }
   ]
 }
