@@ -288,6 +288,8 @@ function openDetail(slug) {
       <div><dt>Star</dt><dd>${esc(fmtNum(plugin.stars || 0))}</dd></div>
       <div><dt>许可证</dt><dd>${esc(plugin.license || '—')}</dd></div>
       <div><dt>版本数</dt><dd>${esc((plugin.versions || []).length)}</dd></div>
+      ${plugin.requires ? `<div><dt>需要 WordPress</dt><dd>${esc(plugin.requires)}+</dd></div>` : ''}
+      ${plugin.tested ? `<div><dt>测试至</dt><dd>${esc(plugin.tested)}</dd></div>` : ''}
     </dl>
 
     ${(plugin.tags || []).length ? `<div class="card-tags">${plugin.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>` : ''}
