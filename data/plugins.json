@@ -1,6 +1,6 @@
 {
   "schema": "wanyesea.catalog/v1",
-  "updatedAt": "2026-12-01T12:39:35.310Z",
+  "updatedAt": "2026-12-01T12:54:02.845Z",
   "plugins": [
     {
       "id": "li1023qwq/wanyesea-ai",
@@ -18,10 +18,13 @@
       "icon": "https://avatars.githubusercontent.com/u/130041731?v=4",
       "stars": 2,
       "topics": [],
-      "tags": [],
+      "tags": [
+        "AI",
+        "SEO"
+      ],
       "featured": false,
-      "requires": "",
-      "tested": "",
+      "requires": "7.0",
+      "tested": "7.1",
       "downloadCount": 2,
       "latest": {
         "version": "1.6",
@@ -187,10 +190,13 @@
       "icon": "https://avatars.githubusercontent.com/u/130041731?v=4",
       "stars": 0,
       "topics": [],
-      "tags": [],
+      "tags": [
+        "界面",
+        "后台"
+      ],
       "featured": false,
-      "requires": "",
-      "tested": "",
+      "requires": "5.4",
+      "tested": "7.1",
       "downloadCount": 4,
       "latest": {
         "version": "1.8.1",
